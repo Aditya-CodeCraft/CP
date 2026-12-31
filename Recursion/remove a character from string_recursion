@@ -18,7 +18,7 @@ void replace(char *ip){
             
             
     
-        replace(ip);    //its a double check for issues like abcxxd
+        replace(ip);    //its a double check for issues like xxabcxxd shaitan ko hatane ke baad shaitan phor ho skta h (shaitan = x)
     }
     
     replace(ip+1);
