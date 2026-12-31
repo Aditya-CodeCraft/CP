@@ -56,7 +56,7 @@ int main()
 
 
     
-void removeSpaces(char *s, int i = 0, int j = 0) // 0(n)
+void removeSpaces(char *s, int i = 0, int j = 0) // 0(n)   this function needed for sentence like > he watched xxx return of xander film now if u remove xxx extra space ayega bcoz word ke age and baad me space h
 {
     if(s[i] == '\0')
     {
