@@ -1,0 +1,76 @@
+#include <iostream>
+#include<string.h>
+using namespace std;
+
+void removeSpaces(char *,int,int);
+void replace(char *ip){
+    int l=strlen(ip);
+    
+    if( l == 0 )
+        return;
+    
+    else if(ip[0]=='x')
+    { 
+        //cout<<ip[-1]<<endl; negative indexing is allowed syntactically, but it must point to a valid memory location.
+        
+        for(int i=0 ; i < l ; i++) //Important: Each recursive call has its own local pointer variable, but all pointers refer to positions in the same original character array.
+            ip[i]=ip[i+1];
+            
+            
+    
+        replace(ip);    //its a double check for issues like abcxxd
+    }
+    
+    replace(ip+1);
+        
+    
+} //T.C - 0(n^2)  and S.C - 0(n) due to stack size for example in abcd > 4 recursion calls will be made so stack size = 0(n)
+
+
+
+
+int main()
+{
+    char input[40];
+    cin.getline(input , 40); // cin>>input;
+    replace(input);
+    int l=strlen(input);
+    
+    // for(int i=0;i< l ; i++)
+    // {
+    //     if(input[i]==' ' && input[i+1]== ' ')
+    //     {                                        this takes 0(n^2)
+    //         for(int j=i ; j<l ;j++)
+    //         {
+    //             input[j]=input[j+1];
+    //         }
+    //     }
+    
+        
+    // }
+    removeSpaces(input,0,0);
+   cout<<input<<endl;
+
+    return 0;   
+}
+
+
+    
+void removeSpaces(char *s, int i = 0, int j = 0) // 0(n)
+{
+    if(s[i] == '\0')
+    {
+        s[j] = '\0';
+        return;
+    }
+
+    if(s[i] == ' ' && j > 0 && s[j-1] == ' ')
+        removeSpaces(s, i+1, j);
+
+    else
+    {
+        s[j] = s[i];
+        removeSpaces(s, i+1, j+1);
+    }
+}
+    
